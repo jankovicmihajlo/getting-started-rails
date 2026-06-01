@@ -4,7 +4,7 @@ class ProductsController < ApplicationController
   def index
     @categories = Category.order(:name)
     @products = Product
-      .includes(:categories)
+      .includes(:categories, featured_image_attachment: :blob)
       .by_name(params[:q])
       .by_category(params[:category_id])
       .by_stock(params[:stock])

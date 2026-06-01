@@ -32,17 +32,29 @@
 <div id="products">
   <% if @products.any? %>
     <% @products.each do |product| %>
-      <div>
-        <%= link_to product.name, product_path(product) %>
-        <% if product.price.present? %>
-          - <%= number_to_currency(product.price, locale: I18n.locale) %>
+      <article class="product-card">
+        <%= link_to product_path(product), class: "product-card__image" do %>
+          <% if product.featured_image.attached? %>
+            <%= image_tag product.featured_image, class: "product-photo", alt: product.name %>
+          <% else %>
+            <span class="product-card__placeholder product-photo product-photo--empty"><%= t(".no_image") %></span>
+          <% end %>
         <% end %>
-        <% if product.inventory_count.positive? %>
-          (<%= t(".in_stock_count", count: product.inventory_count) %>)
-        <% else %>
-          (<%= t(".out_of_stock_label") %>)
-        <% end %>
-      </div>
+
+        <div class="product-card__body">
+          <%= link_to product.name, product_path(product), class: "product-card__title" %>
+          <% if product.price.present? %>
+            <p class="product-card__price"><%= number_to_currency(product.price, locale: I18n.locale) %></p>
+          <% end %>
+          <p class="product-card__stock">
+            <% if product.inventory_count.positive? %>
+              <%= t(".in_stock_count", count: product.inventory_count) %>
+            <% else %>
+              <%= t(".out_of_stock_label") %>
+            <% end %>
+          </p>
+        </div>
+      </article>
     <% end %>
   <% else %>
     <p><%= t(".no_results") %></p>

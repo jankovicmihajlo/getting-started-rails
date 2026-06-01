@@ -27,7 +27,7 @@ en:
     index:
       title: "All Products"
       new_product: "New product"
-      manage_categories: "Manage categories"
+      no_image: "No image"
       search: "Search"
       search_placeholder: "Search by name..."
       category: "Category"
@@ -41,23 +41,6 @@ en:
       no_results: "No products match your filters."
       in_stock_count: "%{count} in stock"
       out_of_stock_label: "Out of stock"
-    show:
-      back: "Back"
-      edit: "Edit"
-      delete: "Delete"
-      delete_confirm: "Are you sure?"
-    new:
-      title: "New product"
-    edit:
-      title: "Edit product"
-    form:
-      name: "Name"
-      price: "Price"
-      categories: "Categories"
-      description: "Description"
-      featured_image: "Featured image"
-      submit: "Save product"
-    cancel: "Cancel"
 
   categories:
     index:

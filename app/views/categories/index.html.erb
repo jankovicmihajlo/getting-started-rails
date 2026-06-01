@@ -1,14 +1,22 @@
 <h1><%= t(".title") %></h1>
 
-<h2><%= t(".new_category") %></h2>
-<%= render "form", category: @category %>
+<% if authenticated? %>
+  <section class="category-form-section">
+    <h2><%= t(".new_category") %></h2>
+    <%= render "form", category: @category %>
+  </section>
+<% end %>
 
-<ul>
+<ul class="category-list">
   <% @categories.each do |category| %>
-    <li>
-      <%= category.name %>
-      <%= link_to t(".edit"), edit_category_path(category) %>
-      <%= button_to t(".delete"), category_path(category), method: :delete, data: { turbo_confirm: t(".delete_confirm") } %>
+    <li class="category-card">
+      <span class="category-card__name"><%= category.name %></span>
+      <% if authenticated? %>
+        <div class="category-card__actions">
+          <%= link_to t(".edit"), edit_category_path(category), class: "btn-link" %>
+          <%= button_to t(".delete"), category_path(category), method: :delete, class: "btn-danger", data: { turbo_confirm: t(".delete_confirm") } %>
+        </div>
+      <% end %>
     </li>
   <% end %>
 </ul>

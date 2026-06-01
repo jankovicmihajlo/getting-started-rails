@@ -25,6 +25,9 @@ sr:
       
   products:
     index:
+      title: "Svi proizvodi"
+      new_product: "Novi proizvod"
+      no_image: "Nema slike"
       search: "Pretraga"
       search_placeholder: "Pretraži po nazivu..."
       category: "Kategorija"
@@ -38,23 +41,6 @@ sr:
       no_results: "Nema proizvoda za izabrane filtere."
       in_stock_count: "%{count} na stanju"
       out_of_stock_label: "Nema na stanju"
-    show:
-      back: "Nazad"
-      edit: "Izmeni"
-      delete: "Obriši"
-      delete_confirm: "Da li ste sigurni?"
-    new:
-      title: "Novi proizvod"
-    edit:
-      title: "Izmena proizvoda"
-    form:
-      name: "Naziv"
-      price: "Cena"
-      categories: "Kategorije"
-      description: "Opis"
-      featured_image: "Glavna slika"
-      submit: "Sačuvaj proizvod"
-    cancel: "Otkaži"
 
   categories:
     index:
