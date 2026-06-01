@@ -3,6 +3,7 @@ sr:
     application:
       title: "Prodavnica"
       home: "Početna"
+      categories: "Kategorije"
       log_in: "Prijava"
       register: "Registracija"
       log_out: "Odjava"
@@ -24,10 +25,19 @@ sr:
       
   products:
     index:
-      title: "Svi proizvodi"
-      new_product: "Novi proizvod"
-      log_in: "Prijava"
-      manage_categories: "Upravljanje kategorijama"
+      search: "Pretraga"
+      search_placeholder: "Pretraži po nazivu..."
+      category: "Kategorija"
+      all_categories: "Sve kategorije"
+      stock: "Dostupnost"
+      all_stock: "Sve"
+      in_stock: "Na stanju"
+      out_of_stock: "Nema na stanju"
+      filter: "Primeni"
+      clear: "Obriši filtere"
+      no_results: "Nema proizvoda za izabrane filtere."
+      in_stock_count: "%{count} na stanju"
+      out_of_stock_label: "Nema na stanju"
     show:
       back: "Nazad"
       edit: "Izmeni"

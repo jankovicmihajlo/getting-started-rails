@@ -2,7 +2,13 @@ class ProductsController < ApplicationController
   allow_unauthenticated_access only: %i[ index show ]
   before_action :set_product, only: %i[ show edit update destroy ]
   def index
-    @products = Product.all
+    @categories = Category.order(:name)
+    @products = Product
+      .includes(:categories)
+      .by_name(params[:q])
+      .by_category(params[:category_id])
+      .by_stock(params[:stock])
+      .order(:name)
   end
 
   def show

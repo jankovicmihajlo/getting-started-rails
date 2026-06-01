@@ -21,4 +21,23 @@ class Product < ApplicationRecord
       ProductMailer.with(product: self, subscriber: subscriber).in_stock.deliver_later
     end
   end
+
+  scope :by_name, ->(query) {
+  where("products.name LIKE ?", "%#{sanitize_sql_like(query)}%") if query.present?
+  }
+
+  scope :by_category, ->(category_id) {
+    joins(:categories).where(categories: { id: category_id }).distinct if category_id.present?
+  }
+
+  scope :in_stock, -> { where("inventory_count > 0") }
+  scope :out_of_stock, -> { where(inventory_count: 0) }
+
+  scope :by_stock, ->(status) {
+    case status
+    when "in_stock" then in_stock
+    when "out_of_stock" then out_of_stock
+    else all
+    end
+  }
 end

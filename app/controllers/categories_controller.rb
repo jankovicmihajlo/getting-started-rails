@@ -10,6 +10,7 @@ class CategoriesController < ApplicationController
     @category = Category.new(category_params)
     if @category.save
       redirect_to categories_path, notice: t("categories.notices.created")
+    else
       @categories = Category.order(:name)
       render :index, status: :unprocessable_entity
     end

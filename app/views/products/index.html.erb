@@ -1,13 +1,50 @@
 <h1><%= t(".title") %></h1>
 
 <%= link_to t(".new_product"), new_product_path if authenticated? %>
-<%= link_to t(".manage_categories"), categories_path if authenticated? %>
+
+<%= form_with url: products_path, method: :get, class: "product-filters" do |form| %>
+  <div>
+    <%= form.label :q, t(".search") %>
+    <%= form.search_field :q, value: params[:q], placeholder: t(".search_placeholder") %>
+  </div>
+
+  <div>
+    <%= form.label :category_id, t(".category") %>
+    <%= form.select :category_id,
+          options_from_collection_for_select(@categories, :id, :name, params[:category_id]),
+          { include_blank: t(".all_categories") } %>
+  </div>
+
+  <div>
+    <%= form.label :stock, t(".stock") %>
+    <%= form.select :stock,
+          options_for_select([
+            [ t(".all_stock"), "" ],
+            [ t(".in_stock"), "in_stock" ],
+            [ t(".out_of_stock"), "out_of_stock" ]
+          ], params[:stock]) %>
+  </div>
+
+  <%= form.submit t(".filter") %>
+  <%= link_to t(".clear"), products_path if params[:q].present? || params[:category_id].present? || params[:stock].present? %>
+<% end %>
 
 <div id="products">
-  <% @products.each do |product| %>
-    <div>
-        <%= link_to product.name, product_path(product.id) %>
-        - <%= number_to_currency(product.price, locale: I18n.locale) %>
-    </div>
+  <% if @products.any? %>
+    <% @products.each do |product| %>
+      <div>
+        <%= link_to product.name, product_path(product) %>
+        <% if product.price.present? %>
+          - <%= number_to_currency(product.price, locale: I18n.locale) %>
+        <% end %>
+        <% if product.inventory_count.positive? %>
+          (<%= t(".in_stock_count", count: product.inventory_count) %>)
+        <% else %>
+          (<%= t(".out_of_stock_label") %>)
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <p><%= t(".no_results") %></p>
   <% end %>
 </div>
