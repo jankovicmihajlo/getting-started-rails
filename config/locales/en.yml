@@ -11,6 +11,9 @@ en:
       language_sr: "SR"
 
   users:
+    create:
+      success: "Welcome! Your account was created."
+    
     new:
       title: "Register"
       email: "Email"
@@ -41,6 +44,30 @@ en:
       no_results: "No products match your filters."
       in_stock_count: "%{count} in stock"
       out_of_stock_label: "Out of stock"
+
+    new:
+      title: "New product"
+    edit:
+      title: "Edit product"
+    cancel: "Cancel"
+    form:
+      name: "Name"
+      price: "Price"
+      categories: "Categories"
+      description: "Description"
+      featured_image: "Featured image"
+      inventory_count: "Inventory"
+      submit: "Save product"
+    show:
+      back: "Back"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Are you sure?"
+      in_stock: "%{count} in stock"
+      out_of_stock: "Out of stock"
+      email_me: "Email me when available."
+      subscribe_email_placeholder: "you@example.com"
+      subscribe: "Notify me"  
 
   categories:
     index:
@@ -95,6 +122,7 @@ en:
       category: "Category"
     attributes:
       product:
+        inventory_count: "Inventory"
         name: "Name"
         price: "Price"
         description: "Description"

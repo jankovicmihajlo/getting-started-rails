@@ -11,6 +11,8 @@ sr:
       language_sr: "SR"
 
   users:
+    create:
+      success: "Dobrodošli! Vaš nalog je kreiran."
     new:
       title: "Registracija"
       email: "Email"
@@ -41,6 +43,30 @@ sr:
       no_results: "Nema proizvoda za izabrane filtere."
       in_stock_count: "%{count} na stanju"
       out_of_stock_label: "Nema na stanju"
+
+    new:
+      title: "Novi proizvod"
+    edit:
+      title: "Izmena proizvoda"
+    cancel: "Otkaži"
+    form:
+      name: "Naziv"
+      price: "Cena"
+      categories: "Kategorije"
+      description: "Opis"
+      featured_image: "Glavna slika"
+      inventory_count: "Zalihe"
+      submit: "Sačuvaj proizvod"
+    show:
+      back: "Nazad"
+      edit: "Izmeni"
+      delete: "Obriši"
+      delete_confirm: "Da li ste sigurni?"
+      in_stock: "%{count} na stanju"
+      out_of_stock: "Nema na stanju"
+      email_me: "Pošaljite mi email kada bude dostupno."
+      subscribe_email_placeholder: "vi@primer.com"
+      subscribe: "Obavesti me"
 
   categories:
     index:
@@ -95,6 +121,7 @@ sr:
       category: "Kategorija"
     attributes:
       product:
+        inventory_count: "Zalihe"
         name: "Naziv"
         price: "Cena"
         description: "Opis"
