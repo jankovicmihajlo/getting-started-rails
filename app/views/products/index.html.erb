@@ -1,7 +1,6 @@
 <h1><%= t(".title") %></h1>
 
 <%= link_to t(".new_product"), new_product_path if authenticated? %>
-<%= link_to t(".log_in"), new_session_path unless authenticated? %>
 <%= link_to t(".manage_categories"), categories_path if authenticated? %>
 
 <div id="products">

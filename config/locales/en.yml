@@ -3,9 +3,24 @@ en:
     application:
       title: "Store"
       home: "Home"
+      log_in: "Log in"
+      register: "Register"
       log_out: "Log out"
       language_en: "EN"
       language_sr: "SR"
+
+  users:
+    new:
+      title: "Register"
+      email: "Email"
+      email_placeholder: "Enter your email address"
+      password: "Password"
+      password_placeholder: "Choose a password"
+      password_confirmation: "Confirm password"
+      password_confirmation_placeholder: "Repeat your password"
+      submit: "Create account"
+      already_have_account: "Already have an account? Log in"
+      success: "Welcome! Your account was created."
 
   products:
     index:

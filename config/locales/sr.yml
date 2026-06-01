@@ -3,10 +3,25 @@ sr:
     application:
       title: "Prodavnica"
       home: "Početna"
+      log_in: "Prijava"
+      register: "Registracija"
       log_out: "Odjava"
       language_en: "EN"
       language_sr: "SR"
 
+  users:
+    new:
+      title: "Registracija"
+      email: "Email"
+      email_placeholder: "Unesite email adresu"
+      password: "Lozinka"
+      password_placeholder: "Izaberite lozinku"
+      password_confirmation: "Potvrda lozinke"
+      password_confirmation_placeholder: "Ponovite lozinku"
+      submit: "Kreiraj nalog"
+      already_have_account: "Već imate nalog? Prijavite se"
+      success: "Dobrodošli! Vaš nalog je kreiran."
+      
   products:
     index:
       title: "Svi proizvodi"

@@ -26,9 +26,16 @@
   <body>
     <nav>
       <%= link_to t("layouts.application.home"), root_path %>
+    
+      <% if authenticated? %>
+        <%= button_to t("layouts.application.log_out"), session_path, method: :delete %>
+      <% else %>
+        <%= link_to t("layouts.application.log_in"), new_session_path %>
+        <%= link_to t("layouts.application.register"), new_user_path %>
+      <% end %>
+    
       <%= button_to t("layouts.application.language_en"), locale_path(locale: :en), method: :patch %>
       <%= button_to t("layouts.application.language_sr"), locale_path(locale: :sr), method: :patch %>
-      <%= button_to t("layouts.application.log_out"), session_path, method: :delete if authenticated? %>
     </nav>
 
     <div class="notice"><%= flash[:notice] %></div>
