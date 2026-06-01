@@ -1,0 +1,29 @@
+name: store
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: store:local
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    environment:
+      RAILS_ENV: production
+      PORT: "80"
+      SOLID_QUEUE_IN_PUMA: "true"
+    volumes:
+      # Same SQLite + Active Storage path as Kamal / production
+      - store_storage:/rails/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  store_storage:
